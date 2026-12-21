@@ -84,6 +84,12 @@
 .rs-summary b{display:block;margin-top:2px;font-size:19px;font-weight:800;color:#0b2545}
 .rs-summary .is-pass{background:#f0fdf4}.rs-summary .is-pass b{color:#15803d}
 .rs-summary .is-fail{background:#fef2f2}.rs-summary .is-fail b{color:#b91c1c}
+.rs-attendance{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;border:1px solid #c9d3df}
+.rs-attendance th{width:28%;padding:5px 8px;background:#eef2f7;color:#0b2545;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-right:1px solid #c9d3df}
+.rs-attendance td{padding:4px 6px;text-align:center;border-right:1px solid #c9d3df}
+.rs-attendance td:last-child{border-right:0}
+.rs-attendance span{display:block;font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#64748b}
+.rs-attendance b{display:block;font-size:13px;color:#0b2545}
 .rs-remark{position:relative;width:100%;margin-top:9px;border-collapse:collapse;table-layout:fixed}
 .rs-remark th,.rs-remark td{padding:6px 10px;border:1px solid #c9d3df;font-size:11px;text-align:left;vertical-align:middle}
 .rs-remark th{width:24%;background:#0b2545;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
@@ -161,6 +167,15 @@
             <td><span>GPA</span><b>{{ $clean($result['result']['gpa']) }}</b></td>
             <td class="{{ $sheetStatus === 'Pass' ? 'is-pass' : ($sheetStatus === 'Fail' ? 'is-fail' : '') }}"><span>Result</span><b>{{ $sheetStatus === 'Pass' ? 'PASSED' : ($sheetStatus === 'Fail' ? 'FAILED' : strtoupper($sheetStatus ?: '—')) }}</b></td>
         </tr></table>
+
+        @if(! empty($sheet['attendance']))
+            <table class="rs-attendance" role="presentation"><tr>
+                <th>Academic Attendance</th>
+                <td><span>Working Days</span><b>{{ $sheet['attendance']['workingDays'] }}</b></td>
+                <td><span>Present</span><b>{{ $sheet['attendance']['presentDays'] }}</b></td>
+                <td><span>Absent</span><b>{{ $sheet['attendance']['absentDays'] }}</b></td>
+            </tr></table>
+        @endif
 
         @if(($sheet['classification'] ?? '') === 'Incomplete' && count($sheet['missingSubjects'] ?? []))
             <table class="rs-remark is-fail" role="presentation"><tr><th>Incomplete</th><td>Missing marks for {{ implode(', ', $sheet['missingSubjects']) }}</td></tr></table>
